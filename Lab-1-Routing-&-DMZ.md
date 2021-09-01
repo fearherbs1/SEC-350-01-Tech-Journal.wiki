@@ -84,10 +84,10 @@ And lastly, restart Rsyslog:
 First, remove any dhcp settings if dhcp is not needed:  
 `delete interfaces ethernet eth0 address dhcp`  
 Then set the IP of the interface replace the IP and mask here with the one you need to use:  
-`set interfaces ethernet eth0 address 192.168.1.1/24`
-And be sure to commit and save the changes!!  
-`commit`  
-`save`  
+`set interfaces ethernet eth0 address 192.168.1.1/24`  
+And be sure to commit and save the changes!!    
+`commit`   
+`save`    
 Check your work with:  
 `show interfaces`  
 
