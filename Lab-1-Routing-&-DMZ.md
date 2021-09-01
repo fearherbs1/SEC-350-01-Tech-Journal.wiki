@@ -2,7 +2,8 @@ In this lab, we did some basic configuration to set up or enviorment.
 
 ## Linux
 
-* Setting hostnames in Linux
+* Setting hostnames in Linux  
+
 `hostnamectl set-hostname test-hostname01`
 
 * Creating sudo users in Linux
