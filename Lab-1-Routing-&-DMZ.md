@@ -6,7 +6,7 @@ In this lab, we did some basic configuration to set up or enviorment.
 `
 
 * Creating sudo users in Linux
-First make your user 
+First make your user   
 `adduser thomas`  
 then give it a password if It does not prompt you to do so already  
 `passwd thomas`  
