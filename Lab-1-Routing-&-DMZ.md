@@ -1,4 +1,4 @@
-##Linux
+## Linux
 
 * Setting hostnames in Linux
 
@@ -19,7 +19,7 @@
 
 
 
-##VYOS
+## VYOS
 
 * Configuring interfaces
 
