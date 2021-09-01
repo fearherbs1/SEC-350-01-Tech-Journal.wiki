@@ -1,0 +1,1 @@
+Welcome to Thomas's Tech Journal! Use the sidebar to navigate to different pages.
