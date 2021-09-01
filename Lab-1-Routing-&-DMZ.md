@@ -29,9 +29,53 @@ Be sure to reload the firewall after or the changes will not take effect!
 
 
 * Setting up httpd/Apache
+These instructions apply to centos:  
+First install apache:  
+`sudo yum update httpd`  
+`sudo yum install httpd`  
+
+Then start and enable its service:  
+`sudo systemctl enable httpd`  
+`sudo systemctl start httpd`  
+You can check that it is running by running:  
+`sudo systemctl status httpd`  
+
+Don't forget to allow it through the firewall! 
+
 
 
 * Setting up rsyslog
+
+Log receiving Machine:  
+
+On you machine open up the syslog config file: 
+`sudo vim /etc/rsyslog.conf`  
+Then uncomment these lines to enable tpc and udp log gathering:  
+`$ModLoad imudp`  
+`$UDPServerRun 514`  
+`$ModLoad imtcp`  
+`$inputTCPServerRun 514`  
+restart the syslog service:  
+`systemctl restart rsyslog`  
+
+Logging Machine:  
+create a config file under `/etc/rsyslog.d/` in this case we will use:  
+`/etc/rsyslog.d/sec350.conf`
+add the following line to that file:  
+`user.notice @IP_OF_COLLECTION_SERVER_HERE`  
+
+```
+the line in sec350.conf means:
+user=syslog facility
+notice=syslog priority
+@=UDP, @@ means TCP, so we are only going to send UDP
+IP_OF_COLLECTION_SERVER_HERE=Remote Syslog Server
+```
+
+
+
+
+
 
 
 
