@@ -96,13 +96,13 @@ Configure a standard NAT masquerade rule with the following commands:
 `configure`  
 
 add a description: 
-`set nat source rule 10 description “enter description here, ie. nat from x to x”`  
+`set nat source rule 10 description “enter description here, ie. nat from x to x”`    
 
- Set the outbound interface, in this case we used eth0: 
-`set nat source rule 10 outbound-interface eth0`  
+ Set the outbound interface, in this case we used eth0:  
+`set nat source rule 10 outbound-interface eth0`   
 
-Set the source network address, here we used 172.16.50.0/29
-`set nat source rule 10 source address 172.16.50.0/29`  
+Set the source network address, here we used 172.16.50.0/29  
+`set nat source rule 10 source address 172.16.50.0/29`    
 
 set the translation type:  
 `set nat source rule 10 translation address masquerade`    
