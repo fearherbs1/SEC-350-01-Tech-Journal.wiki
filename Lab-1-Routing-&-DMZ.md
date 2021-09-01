@@ -60,7 +60,7 @@ restart the syslog service:
 
 Logging Machine:  
 create a config file under `/etc/rsyslog.d/` in this case we will use:  
-`/etc/rsyslog.d/sec350.conf`
+`/etc/rsyslog.d/sec350.conf`  
 add the following line to that file:  
 `user.notice @IP_OF_COLLECTION_SERVER_HERE`  
 
@@ -70,11 +70,10 @@ user=syslog facility
 notice=syslog priority
 @=UDP, @@ means TCP, so we are only going to send UDP
 IP_OF_COLLECTION_SERVER_HERE=Remote Syslog Server
-```
+```  
+And lastly restart Rsyslog:  
 
-
-
-
+`systemctl restart rsyslog` 
 
 
 
@@ -82,7 +81,15 @@ IP_OF_COLLECTION_SERVER_HERE=Remote Syslog Server
 ## VYOS
 
 * Configuring interfaces
-
+First remove any dhcp settings:  
+`delete interfaces ethernet eth0 address dhcp`  
+Then set the IP of the interface replace the IP and mask here with the one you need to use:  
+`set interfaces ethernet eth0 address 192.168.1.1/24`
+And be sure to commit and save the changes!!  
+`commit`  
+`save`  
+Check your work with:  
+`show interfaces`  
 
 * NAT
 
