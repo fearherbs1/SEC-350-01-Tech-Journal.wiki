@@ -115,7 +115,7 @@ DNS also has to be forwarded as well to allow hostname resolution:
 set the listening address for dns requests:  
 `set service dns forwarding listen-address 172.16.50.2`   
 
-Allow those requests from the NATed subnet
+Allow those requests from the NATed subnet  
 `set service dns forwarding allow-from 172.16.50.0/29`  
 
 Don't forget to commit and save.
