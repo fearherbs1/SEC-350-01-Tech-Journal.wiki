@@ -23,7 +23,7 @@ If using Centos, run the network manager and set the interface to manual by usin
 * Updating firewall in Linux
 In this case we will be using firewalld 
 To add a port:  
-`suyfirewall-cmd --add-port=80/tcp --permanent`  
+`firewall-cmd --add-port=80/tcp --permanent`  
 Be sure to reload the firewall after or the changes will not take effect!  
 `sudo firewall-cmd --reload`
 
@@ -71,7 +71,7 @@ notice=syslog priority
 @=UDP, @@ means TCP, so we are only going to send UDP
 IP_OF_COLLECTION_SERVER_HERE=Remote Syslog Server
 ```  
-And lastly restart Rsyslog:  
+And lastly, restart Rsyslog:  
 
 `systemctl restart rsyslog` 
 
@@ -81,7 +81,7 @@ And lastly restart Rsyslog:
 ## VYOS
 
 * Configuring interfaces
-First remove any dhcp settings:  
+First, remove any dhcp settings if dhcp is not needed:  
 `delete interfaces ethernet eth0 address dhcp`  
 Then set the IP of the interface replace the IP and mask here with the one you need to use:  
 `set interfaces ethernet eth0 address 192.168.1.1/24`
@@ -92,7 +92,32 @@ Check your work with:
 `show interfaces`  
 
 * NAT
+Configure a standard NAT masquerade rule with the following commands:  
+`configure`  
 
+add a description: 
+`set nat source rule 10 description “enter description here, ie. nat from x to x”`  
+
+ Set the outbound interface, in this case we used eth0: 
+`set nat source rule 10 outbound-interface eth0`  
+
+Set the source network address, here we used 172.16.50.0/29
+`set nat source rule 10 source address 172.16.50.0/29`  
+
+set the translation type:  
+`set nat source rule 10 translation address masquerade`    
+
+Don't forget to commit and save!  
 
 * DNS Forwarding
+DNS also has to be forwarded as well to allow hostname resolution:  
+
+set the listening address for dns requests:  
+`set service dns forwarding listen-address 172.16.50.2`   
+
+Allow those requests from the NATed subnet
+`set service dns forwarding allow-from 172.16.50.0/29`  
+
+Don't forget to commit and save.
+
 
