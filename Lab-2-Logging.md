@@ -9,8 +9,6 @@ SSH (port = 2222): 192.168.4.31
 Web: http://192.168.4.31:8080/sec350/
 ```
 
-
-
 # Splunk
 start splunk:  
 while in the splunk folder:  
@@ -25,3 +23,15 @@ Enable Splunk to start on boot:
 WebUI port:  
 `8000`  
 
+
+# Rsyslog Config  
+```
+module(load="imudp")
+input(type="imudp" port="514" ruleset="RemoteDevice")
+template(name="DynFile" type="string"
+	string="/var/log/remote-syslog/%HOSTNAME%/%$YEAR%.%$MONTH%.%$DAY%.%PROGRAMNAME%.log"
+)
+ruleset(name="RemoteDevice"){
+	action(type="omfile" dynaFile="DynFile")
+}
+```
