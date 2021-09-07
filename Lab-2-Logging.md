@@ -9,6 +9,14 @@ SSH (port = 2222): 192.168.4.31
 Web: http://192.168.4.31:8080/sec350/
 ```
 
+#vyos 
+
+Set external syslog:  
+`set system syslog host [ipaddress] facility [syslog facility ie. authpriv] level info`  
+
+don't forget to `commit` and `save`
+
+
 # Splunk
 start splunk:  
 while in the splunk folder:  
