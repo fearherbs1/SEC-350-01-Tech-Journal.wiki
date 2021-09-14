@@ -79,6 +79,9 @@ And lastly, restart Rsyslog:
 
 
 ## VYOS
+* set hostname:  
+`set system host-name <hostname>`  
+
 * change password:  
 `set system login user [username] authentication plaintext-password [password]`  
 
