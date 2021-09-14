@@ -96,8 +96,8 @@ And be sure to commit and save the changes!!
 Check your work with:  
 `show interfaces`  
 
-*Static Route:  
-`set protocol static route 0.0.0.0/0 next-hop <nexthopaddress>`  
+* Static Route:  
+`set protocols static route 0.0.0.0/0 next-hop <nexthopaddress>`  
 
 * NAT
 Configure a standard NAT masquerade rule with the following commands:  
