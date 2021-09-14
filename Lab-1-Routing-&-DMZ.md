@@ -79,6 +79,8 @@ And lastly, restart Rsyslog:
 
 
 ## VYOS
+* change password:  
+`set system login user [username] authentication plaintext-password [password]`  
 
 * Configuring interfaces
 First, remove any dhcp settings if dhcp is not needed:  
