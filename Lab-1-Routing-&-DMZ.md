@@ -99,6 +99,9 @@ Check your work with:
 * Static Route:  
 `set protocols static route 0.0.0.0/0 next-hop <nexthopaddress>`  
 
+* system name server:  
+`set system name-server <dnsserver>`  
+
 * NAT
 Configure a standard NAT masquerade rule with the following commands:  
 `configure`  
