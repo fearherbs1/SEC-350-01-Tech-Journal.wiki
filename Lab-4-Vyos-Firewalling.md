@@ -47,14 +47,29 @@ set firewall name LAN-to-WAN rule 1 action accept
 Declare a zone and add it to an interface:    
 `set zone-policy zone {zone name} interface {interface}`    
 
+Apply a firewall between 2 zones (note the FROM!):  
+`set zone-policy zone {zone1} from {zone2} firewall name {firewall name}`  
+
+## Firewall Setup Commands:
 Create a firewall and give it a default drop rule:  
 `set firewall name {firewall name} default action drop`  
 
-Enable logging to syslog for the firewall rule:  
+Enable logging to syslog for the firewall:  
 `set firewall name {firewall name} enable-default-log`  
 
-Apply a firewall between 2 zones (note the FROM!):  
-`set zone-policy zone {zone1} from {zone2} firewall name {firewall name}`  
+## Firewall Rule commands
+
+Create a rule for a firewall:  
+set firewall name {firewall name} rule {rule number} {rule details}
+
+### rule details 
+**These are used in combination with the command above!**  
+
+Accept traffic: `action accept`  
+Set a destination address: `destination address {IP Address}`
+Set a destination Port: `destination port {port number}`  
+Set a destination Protocol ex. (tcp, udp, icmp): `protocol {protocol}`
+allow established connections to communicate: `state established enable`
 
 
   
