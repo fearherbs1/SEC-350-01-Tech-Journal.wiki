@@ -71,10 +71,15 @@ Set a destination Port: `destination port {port number}`
 Set a destination Protocol ex. (tcp, udp, icmp): `protocol {protocol}`  
 allow established connections to communicate: `state established enable`  
 
+## Show Commands
 
-  
+Show zone config: `show zone` 
+Show firewall config: `show firewall name {firewall name}`    
 
 
+## logging:
+vyos stores firewall logs in: 
+`/var/log/messages`  
 
 
 
