@@ -40,3 +40,26 @@ set zone-policy zone WAN from LAN firewall name LAN-to-WAN
 ```
 set firewall name LAN-to-WAN rule 1 action accept
 ```
+
+# Vyos Firewall Commands:
+
+## Zone Setup commands:
+Declare a zone and add it to an interface:    
+`set zone-policy zone {zone name} interface {interface}`    
+
+Create a firewall and give it a default drop rule:  
+`set firewall name {firewall name} default action drop`  
+
+Enable logging to syslog for the firewall rule:  
+`set firewall name {firewall name} enable-default-log`  
+
+Apply a firewall between 2 zones (note the FROM!):  
+`set zone-policy zone {zone1} from {zone2} firewall name {firewall name}`  
+
+
+  
+
+
+
+
+
