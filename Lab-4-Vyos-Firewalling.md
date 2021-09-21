@@ -4,14 +4,17 @@ This week we did a bunch of work with the vyos firewall and creating rules.
 
 1.) Set up Your Zones and apply them to your interfaces, **This will block networking across the interfaces**  
 For this example we will have 2 interfaces, on WAN one LAN:  
-`set zone-policy zone LAN interface eth0`  
-`set zone-policy zone MGMNT interface eth1`  
+```
+set zone-policy zone LAN interface eth0`  
+set zone-policy zone MGMNT interface eth1`  
+```
 
 2.) Create our WAN-to-LAN firewall, add a default drop rule, enable logging, and assign it to the correct zone    
-`set firewall name WAN-to-LAN default action drop`  
-`set firewall name WAN-to-LAN enable-default-log` 
-`set zone-policy zone LAN from WAN firewall name LAN-to-WAN`  
-
+```
+set firewall name WAN-to-LAN default action drop  
+set firewall name WAN-to-LAN enable-default-log 
+set zone-policy zone LAN from WAN firewall name LAN-to-WAN  
+```
 3.) Add your rules to the firewall. In this example, we allow syslog traffic (port 514) to a syslog server:  
 ```
 set firewall name LAN-to-MGMNT rule 10 action accept
