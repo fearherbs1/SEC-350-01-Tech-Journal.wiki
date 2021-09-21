@@ -7,7 +7,7 @@ For this example we will have 2 interfaces, on WAN one LAN:
 `set zone-policy zone LAN interface eth0`  
 `set zone-policy zone MGMNT interface eth1`  
 
-2.) Create our LAN-to-WAN firewall, add a default drop rule, and and enable logging.
+2.) Create our LAN-to-WAN firewall, add a default drop rule, and and enable logging.  
 `set firewall name LAN-to-MGMNT default action drop`  
 `set firewall name LAN-to-MGMNT enable-default-log` 
  
