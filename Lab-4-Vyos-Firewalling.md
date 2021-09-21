@@ -29,4 +29,14 @@ set firewall name WAN-to-LAN rule 10 protocol udp
 set firewall name WAN-to-LAN rule 1 action accept
 set firewall name WAN-to-LAN rule 1 state established enable
 ```
-5.) setup our LAN firewall
+5.) setup our LAN-to-WAN firewall, add add default drop rule and enable logging:
+```
+set firewall name LAN-to-WAN default action drop  
+set firewall name LAN-to-WAN enable-default-log 
+set zone-policy zone WAN from LAN firewall name LAN-to-WAN
+```
+
+6.) As this is our LAN-to-WAN firewall we are going to allow all traffic out using this rule: 
+```
+set firewall name LAN-to-WAN rule 1 action accept
+```
