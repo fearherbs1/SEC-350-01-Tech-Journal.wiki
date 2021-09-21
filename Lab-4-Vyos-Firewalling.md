@@ -65,11 +65,11 @@ set firewall name {firewall name} rule {rule number} {rule details}
 ### rule details 
 **These are used in combination with the command above!**  
 
-Accept traffic: `action accept`  
-Set a destination address: `destination address {IP Address}`
-Set a destination Port: `destination port {port number}`  
-Set a destination Protocol ex. (tcp, udp, icmp): `protocol {protocol}`
-allow established connections to communicate: `state established enable`
+Accept traffic: `action accept`    
+Set a destination address: `destination address {IP Address}`  
+Set a destination Port: `destination port {port number}`    
+Set a destination Protocol ex. (tcp, udp, icmp): `protocol {protocol}`  
+allow established connections to communicate: `state established enable`  
 
 
   
