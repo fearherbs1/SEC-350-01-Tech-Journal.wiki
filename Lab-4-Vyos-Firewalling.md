@@ -60,7 +60,7 @@ Enable logging to syslog for the firewall:
 ## Firewall Rule commands
 
 Create a rule for a firewall:  
-set firewall name {firewall name} rule {rule number} {rule details}
+`set firewall name {firewall name} rule {rule number} {rule details}`
 
 ### rule details 
 **These are used in combination with the command above!**  
