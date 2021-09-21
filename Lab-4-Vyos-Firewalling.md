@@ -7,8 +7,16 @@ For this example we will have 2 interfaces, on WAN one LAN:
 `set zone-policy zone LAN interface eth0`  
 `set zone-policy zone MGMNT interface eth1`  
 
-2.) Create our LAN-to-WAN firewall, add a default drop rule, and and enable logging.  
-`set firewall name LAN-to-MGMNT default action drop`  
-`set firewall name LAN-to-MGMNT enable-default-log` 
- 
+2.) Create our WAN-to-LAN firewall, add a default drop rule, enable logging, and assign it to the correct zone    
+`set firewall name WAN-to-LAN default action drop`  
+`set firewall name WAN-to-LAN enable-default-log` 
+`set zone-policy zone LAN from WAN firewall name LAN-to-WAN`  
+
+3.) Add your rules to the firewall. In this example, we allow syslog traffic (port 514) to a syslog server:  
+```
+set firewall name LAN-to-MGMNT rule 10 action accept
+set firewall name LAN-to-MGMNT rule 10 destination address 172.16.200.10
+set firewall name LAN-to-MGMNT rule 10 destination port 514
+set firewall name LAN-to-MGMNT rule 10 protocol udp
+``` 
 
