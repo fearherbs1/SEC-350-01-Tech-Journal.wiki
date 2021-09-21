@@ -73,7 +73,7 @@ allow established connections to communicate: `state established enable`
 
 ## Show Commands
 
-Show zone config: `show zone` 
+Show zone config: `show zone`   
 Show firewall config: `show firewall name {firewall name}`    
 
 
