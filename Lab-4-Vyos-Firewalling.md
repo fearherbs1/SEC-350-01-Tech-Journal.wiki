@@ -81,5 +81,16 @@ Show firewall config: `show firewall name {firewall name}`
 vyos stores firewall logs in: 
 `/var/log/messages`  
 
+# HW 4 Port Forwarding:
+Here are some example commands for port forwarding.  
+We are forwarding port 80 to our web01 server in this example:  
+```
+set nat destination rule 10 description 'Port Forward: HTTP to web01'
+set nat destination rule 10 destination port '80'
+set nat destination rule 10 inbound-interface 'eth0'
+set nat destination rule 10 protocol 'tcp'
+set nat destination rule 10 translation address '172.16.50.3'
+```
+
 
 
