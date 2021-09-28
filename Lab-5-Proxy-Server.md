@@ -1,5 +1,5 @@
 # General Notes
-There was not much this week in terms of new commands, mostly today we did work with squid using prebuilt config files.  
+There was not much this week in terms of new commands, mostly today we did work with squid using prebuilt config files, and looking through Splunk.  
 
 ## Set proxy server in windows:
 In order to set our windows host to go through our proxy:  
