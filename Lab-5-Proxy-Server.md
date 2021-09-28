@@ -8,7 +8,7 @@ Open windows settings and click Network then proxy and configure based on the en
 
 
 ## Set proxy server for YUM on centos
-Edit /etc/yum.conf and add the following line:  
+Edit `/etc/yum.conf` and add the following line:  
 `proxy=http://{proxy ip}:{proxy port}`  
 
 then edit `/etc/yum.repos.d/CentOS-Base.repo`  
