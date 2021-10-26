@@ -232,7 +232,7 @@ system {
     login {
         user vyos {
             authentication {
-                encrypted-password $6$drWkkkfJKfWQRfqu$W/ydrMmRehra8NAe5WX55hL/UHEJqS.tdgsbpWKj72Z9ZtSqBK5UK0tdqabQsrzn9Y6vwU9FwOckb7B0.qAAK/
+                encrypted-password {REDACTED}
             }
         }
     }
@@ -441,7 +441,7 @@ system {
     login {
         user vyos {
             authentication {
-                encrypted-password $6$/IQbV7inX7G9e8iQ$uEQWeJuQU9eLzvpH5ksejl41j7onMptrg.IvFkmkFodSTH3JyO9XXp/rVpLwRsUH50vnvL8ltQ5WyWb8tseVz.
+                encrypted-password {REDACTED}
             }
         }
     }
