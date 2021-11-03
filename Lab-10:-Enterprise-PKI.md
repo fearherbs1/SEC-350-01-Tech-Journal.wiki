@@ -32,9 +32,9 @@ use the following openssl command to convert our cert:
 
 # Send and install on the webserver:
 
-First we also need a copy of our CA's public key get this by doing the following:
-`cd /etc/pki/CA/` 
-`openssl x509 -in cacart.pem -out /home/{user}/cacert.pub`   
+First, we also need a copy of our CA's public key get this by doing the following:  
+`cd /etc/pki/CA/`     
+`openssl x509 -in cacart.pem -out /home/{user}/cacert.pub`     
 
 Transfer both the signed cert and .pub file to the webserver using SCP.   
 
