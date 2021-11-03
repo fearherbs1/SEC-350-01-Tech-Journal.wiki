@@ -61,8 +61,13 @@ Then allow SSL through the firewall, reload the firewall and then restart httpd:
 `sudo firewall-cmd --reload`  
 `sudo systemctl restart httpd`  
 
+# Import the CA .pub on windows:
+Open cert manager:  
+![](https://i.imgur.com/MqeyFbg.png)  
 
+Then import the cert under `Trusted Root Certification Authorities`:   
 
+![](https://i.imgur.com/IfFs9fP.png)  
 
 
 
