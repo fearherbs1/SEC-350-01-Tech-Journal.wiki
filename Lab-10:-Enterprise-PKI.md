@@ -17,6 +17,21 @@ Now we can create a CSR using this key:
 First transfer the CSR to the CA below is a quick example using SCP from the webserver:  
 `sudo scp {.csr file} {username}@{ip of CA}:`  
 
+Move the file to the `/etc/pki/CA/newcerts/` folder:   
+`sudo mv {.csr file} /etc/pki/CA/newcerts/`  
+
+Now we can sign the CSR:  
+`openssl ca -in {.csr file} -out {output file ending in .cert}`  
+
+We now have a signed certificate!
+
+#convert cert to x509 for use in a webserver:
+use the following openssl command to convert our cert: 
+`openssl x509 -in {.cert file} -out {converted output file .cert}`  
+
+
+
+
 
 
 
