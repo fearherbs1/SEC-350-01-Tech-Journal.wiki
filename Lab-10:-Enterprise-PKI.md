@@ -56,8 +56,10 @@ Edit /etc/httpd/conf.d/ssl.conf and add in your private key, cert, and CA public
 `SSLCertificateKeyFile /etc/httpd/ssl/{.key file}`  
 `SSLCertificateChainFile /etc/httpd/ssl/{ca .pub file}`  
 
-
-
+Then allow SSL through the firewall, reload the firewall and then restart httpd:   
+`sudo firewall-cmd --add-port=443/tcp --permanent`  
+`sudo firewall-cmd --reload`  
+`sudo systemctl restart httpd`  
 
 
 
