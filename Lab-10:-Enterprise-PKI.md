@@ -10,5 +10,14 @@ Create Private key:
 If needed Remove the password from the Key:  
 `openssl rsa -in {.key file from previous step} -out {new .key name}`  
 
+Now we can create a CSR using this key:  
+`openssl req -new -key {.key file} -out {.csr output file}`  
+
+# Signing The CSR into a certificate on the CA:
+First transfer the CSR to the CA below is a quick example using SCP from the webserver:  
+`sudo scp {.csr file} {username}@{ip of CA}:`  
+
+
+
 
 
