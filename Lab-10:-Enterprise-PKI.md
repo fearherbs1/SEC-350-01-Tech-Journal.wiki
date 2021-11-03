@@ -70,6 +70,17 @@ Then import the cert under `Trusted Root Certification Authorities`:
 ![](https://i.imgur.com/IfFs9fP.png)  
 
 
+# A note on hostnames:
+
+In order for the cert to not give an error when browsing to the webserver the hostname needs to be used to connect to it. This can be done with the hosts file on windows as seen below but should be done using a DNS server:  
+
+Add an entry to the following file (note: admin notepad is needed):    
+`C:\Windows\System32\drivers\etc\hosts`    
+
+The entry format looks like this:  
+
+`1.1.1.1  example-hostname`    
+
 
 
 
