@@ -36,6 +36,29 @@ First we also need a copy of our CA's public key get this by doing the following
 `cd /etc/pki/CA/` 
 `openssl x509 -in cacart.pem -out /home/{user}/cacert.pub`   
 
+Transfer both the signed cert and .pub file to the webserver using SCP.   
+
+Install modssl for apache:  
+`yum install mod_ssl`  
+
+Make a folder for all of our cert files, move them all in and change SELinux file types:  
+
+`sudo cp cacert.pub {.cert file} {webserver .key file} /etc/httpd/ssl`  
+`sudo chown -R root:apache /etc/httpd/ssl`  
+`sudo chmod 640 /etc/httpd/ssl/*`  
+`sudo restorecon -R /etc/httpd`  
+
+Verify that the files have the `http_config_t` atribure using the following command:  
+`sudo ls -lZ /etc/httpd/ssl`  
+
+Edit /etc/httpd/conf.d/ssl.conf and add in your private key, cert, and CA public key:  
+`SSLCertificateFile /etc/httpd/ssl/{.cert file}`  
+`SSLCertificateKeyFile /etc/httpd/ssl/{.key file}`  
+`SSLCertificateChainFile /etc/httpd/ssl/{ca .pub file}`  
+
+
+
+
 
 
 
