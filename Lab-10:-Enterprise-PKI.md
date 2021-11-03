@@ -25,9 +25,17 @@ Now we can sign the CSR:
 
 We now have a signed certificate!
 
-#convert cert to x509 for use in a webserver:
+# Convert cert to x509 for use in a webserver:
 use the following openssl command to convert our cert: 
 `openssl x509 -in {.cert file} -out {converted output file .cert}`  
+
+
+# Send and install on the webserver:
+
+First we also need a copy of our CA's public key get this by doing the following:
+`cd /etc/pki/CA/` 
+`openssl x509 -in cacart.pem -out /home/{user}/cacert.pub`   
+
 
 
 
